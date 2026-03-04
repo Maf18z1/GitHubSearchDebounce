@@ -1,4 +1,3 @@
-// ui/MainScreen.kt
 package com.example.githubsearchdebounce.ui
 
 import androidx.compose.foundation.layout.*
@@ -19,25 +18,20 @@ fun SearchScreen(
 ) {
     var searchText by remember { mutableStateOf("") }
 
-    // 1. Получаем CoroutineScope (строго по требованию методички)
     val coroutineScope = rememberCoroutineScope()
 
-    // 2. Создаем debounce-функцию, которая будет вызывать performSearch
-    // Используем remember, чтобы не пересоздавать функцию при каждой рекомпозиции.
     val debouncedSearch = remember(coroutineScope) {
         coroutineScope.debounce<String>(
             waitMs = 500L,
             destinationFunction = { query ->
-                // Это выполнится через 500 мс после последнего ввода
                 viewModel.performSearch(query)
             }
         )
     }
 
-    // Обертка для обработки изменения текста
     fun onSearchTextChanged(newText: String) {
         searchText = newText
-        debouncedSearch(newText) // Вызываем debounce-функцию
+        debouncedSearch(newText)
     }
 
     Column(
@@ -45,7 +39,6 @@ fun SearchScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Поле ввода
         OutlinedTextField(
             value = searchText,
             onValueChange = { onSearchTextChanged(it) },
@@ -56,14 +49,12 @@ fun SearchScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Индикатор загрузки
         if (viewModel.isLoading) {
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         }
 
-        // Сообщение об ошибке
         viewModel.errorMessage?.let { error ->
             Text(
                 text = error,
@@ -72,7 +63,6 @@ fun SearchScreen(
             )
         }
 
-        // Список результатов
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp)

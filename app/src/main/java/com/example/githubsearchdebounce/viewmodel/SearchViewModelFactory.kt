@@ -1,4 +1,3 @@
-// viewmodel/SearchViewModelFactory.kt
 package com.example.githubsearchdebounce.viewmodel
 
 import androidx.lifecycle.ViewModel

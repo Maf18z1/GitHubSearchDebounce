@@ -1,4 +1,3 @@
-// MainActivity.kt
 package com.example.githubsearchdebounce
 
 import android.os.Bundle
@@ -18,7 +17,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Создаем репозиторий
         val repository = SearchRepository(applicationContext)
 
         setContent {
@@ -27,7 +25,6 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    // Фабрика для ViewModel с параметром
                     val viewModel: SearchViewModel = viewModel(
                         factory = SearchViewModelFactory(repository)
                     )

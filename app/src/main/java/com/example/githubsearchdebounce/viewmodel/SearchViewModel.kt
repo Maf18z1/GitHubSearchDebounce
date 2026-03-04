@@ -14,7 +14,6 @@ class SearchViewModel(
     private val repository: SearchRepository
 ) : ViewModel() {
 
-    // Состояния UI, обёрнутые в mutableStateOf (теперь Compose будет видеть изменения)
     var searchResults by mutableStateOf(emptyList<GithubRepo>())
         private set
 
@@ -27,7 +26,6 @@ class SearchViewModel(
     private var currentSearchJob: Job? = null
 
     fun performSearch(query: String) {
-        // Отменяем предыдущий поиск, если он ещё выполняется
         currentSearchJob?.cancel()
 
         currentSearchJob = viewModelScope.launch {
@@ -40,7 +38,6 @@ class SearchViewModel(
                 errorMessage = "Ошибка: ${e.message}"
                 emptyList()
             } finally {
-                // Гарантированно сбрасываем флаг загрузки, даже если произошла отмена или исключение
                 isLoading = false
             }
 
